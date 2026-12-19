@@ -47,5 +47,53 @@
       26
     ]
   ],
-  "chance_accuracy": 0.25
+  "chance_accuracy": 0.25,
+  "per_class_metrics": {
+    "neutral": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 20
+    },
+    "happy": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 17
+    },
+    "sad": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 17
+    },
+    "angry": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 26
+    }
+  },
+  "prosody_by_class_synthetic_recipes": {
+    "neutral": {
+      "mean_pitch_hz": 120.3,
+      "mean_rms": 0.2225,
+      "mean_spectral_centroid_hz": 324.4
+    },
+    "happy": {
+      "mean_pitch_hz": 238.5,
+      "mean_rms": 0.2372,
+      "mean_spectral_centroid_hz": 624.8
+    },
+    "sad": {
+      "mean_pitch_hz": 87.2,
+      "mean_rms": 0.2145,
+      "mean_spectral_centroid_hz": 228.8
+    },
+    "angry": {
+      "mean_pitch_hz": 171.0,
+      "mean_rms": 0.2626,
+      "mean_spectral_centroid_hz": 464.3
+    }
+  }
 }

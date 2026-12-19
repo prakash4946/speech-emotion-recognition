@@ -58,3 +58,21 @@ def extract_features(x, sr=8000):
 
 def extract_dataset(X):
     return np.stack([extract_features(x) for x in X])
+
+def spectral_centroid(x, sr=8000):
+    """Energy-weighted mean frequency — a brightness proxy."""
+    spec=np.abs(np.fft.rfft(x*np.hamming(len(x))))**2
+    freqs=np.fft.rfftfreq(len(x),1/sr)
+    return float(np.sum(freqs*spec)/max(np.sum(spec),1e-12))
+
+def prosody_summary(X, y, class_names):
+    """Per-class mean pitch / RMS energy / spectral centroid, so the
+    synthetic class recipes can be inspected directly."""
+    out={}
+    for label,name in enumerate(class_names):
+        rows=X[y==label]
+        out[name]={
+            "mean_pitch_hz":round(float(np.mean([estimate_pitch(r) for r in rows[:20]])),1),
+            "mean_rms":round(float(np.sqrt(np.mean(rows**2))),4),
+            "mean_spectral_centroid_hz":round(float(np.mean([spectral_centroid(r) for r in rows[:20]])),1)}
+    return out

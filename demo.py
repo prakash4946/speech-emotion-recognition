@@ -4,8 +4,8 @@ import json, sys, pathlib
 sys.path.insert(0,str(pathlib.Path(__file__).parent/"src"))
 import numpy as np
 from ser.data import make_dataset, EMOTIONS
-from ser.features import extract_dataset
-from ser.model import SoftmaxClassifier, confusion_matrix, accuracy
+from ser.features import extract_dataset, prosody_summary
+from ser.model import SoftmaxClassifier, confusion_matrix, accuracy, per_class_metrics
 
 def main():
     X,y=make_dataset(90,seed=1)
@@ -22,7 +22,9 @@ def main():
       "train_loss_first_last":[round(clf.history[0],4),round(clf.history[-1],4)],
       "test_accuracy":round(accuracy(y[te],pred),4),
       "per_class_recall":per,"confusion_matrix_rows_true":cm.tolist(),
-      "chance_accuracy":0.25}
+      "chance_accuracy":0.25,
+      "per_class_metrics":{EMOTIONS[i]:m for i,m in enumerate(per_class_metrics(y[te],pred,4))},
+      "prosody_by_class_synthetic_recipes":prosody_summary(X,y,EMOTIONS)}
     pathlib.Path("results.json").write_text(json.dumps(results,indent=2))
     print(json.dumps(results,indent=2)); return results
 if __name__=="__main__": main()

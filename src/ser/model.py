@@ -25,3 +25,14 @@ def confusion_matrix(y_true,y_pred,n_classes):
     for t,p in zip(y_true,y_pred): cm[t,p]+=1
     return cm
 def accuracy(y_true,y_pred): return float(np.mean(np.asarray(y_true)==np.asarray(y_pred)))
+
+def per_class_metrics(y_true, y_pred, n_classes):
+    """Precision/recall/F1 per class from the confusion matrix."""
+    cm=confusion_matrix(y_true,y_pred,n_classes); out=[]
+    for c in range(n_classes):
+        tp=cm[c,c]; fp=cm[:,c].sum()-tp; fn=cm[c,:].sum()-tp
+        prec=tp/max(tp+fp,1); rec=tp/max(tp+fn,1)
+        f1=2*prec*rec/max(prec+rec,1e-12)
+        out.append({"precision":round(float(prec),4),"recall":round(float(rec),4),
+                    "f1":round(float(f1),4),"support":int(cm[c].sum())})
+    return out
