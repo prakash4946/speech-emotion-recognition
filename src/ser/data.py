@@ -39,3 +39,14 @@ def make_dataset(n_per_class=90, seed=0):
         for _ in range(n_per_class):
             X.append(synth_utterance(rng,emo)); y.append(label)
     return np.array(X),np.array(y)
+
+def augment_waveform(x, rng, gain_range=(0.8,1.2), noise_sd=0.01, shift=400):
+    """Simple waveform augmentation: gain, additive noise, time shift.
+    Used to check classifier robustness, not in main training."""
+    y=x*rng.uniform(*gain_range)
+    y=y+rng.normal(0,noise_sd,len(y))
+    s=int(rng.integers(-shift,shift+1))
+    y=np.roll(y,s)
+    if s>0: y[:s]=0
+    if s<0: y[s:]=0
+    return np.clip(y,-1,1)

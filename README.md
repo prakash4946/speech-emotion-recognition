@@ -74,6 +74,7 @@ python -m unittest discover -s tests -v
     ]
   ],
   "chance_accuracy": 0.25,
+  "augmented_test_accuracy": 0.9,
   "per_class_metrics": {
     "neutral": {
       "precision": 1.0,
