@@ -1,0 +1,51 @@
+{
+  "dataset": "SYNTHETIC emotion-like waveforms (formant/pitch/energy recipes), not recorded speech",
+  "classes": [
+    "neutral",
+    "happy",
+    "sad",
+    "angry"
+  ],
+  "n_train": 280,
+  "n_test": 80,
+  "feature_dim": 56,
+  "features": "13 MFCC mean/std + delta mean/std + energy/pitch/ZCR, from-scratch mel+DCT",
+  "train_loss_first_last": [
+    1.397,
+    0.0015
+  ],
+  "test_accuracy": 1.0,
+  "per_class_recall": {
+    "neutral": 1.0,
+    "happy": 1.0,
+    "sad": 1.0,
+    "angry": 1.0
+  },
+  "confusion_matrix_rows_true": [
+    [
+      20,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      17,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      17,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      26
+    ]
+  ],
+  "chance_accuracy": 0.25
+}
